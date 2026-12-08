@@ -83,6 +83,20 @@ local TEX_DEFOKO_GRAFITTI = get_texture_info("defoko_grafitti")
 local TEX_REI_GRAFITTI = get_texture_info("rei_grafitti")
 local TEX_MOMO_GRAFITTI = get_texture_info("momo_grafitti")
 
+----------------
+-- END SCREEN --
+----------------
+local TEX_DEFOKO_CAKE = get_texture_info("defoko_endscreen")
+local TEX_REI_CAKE = get_texture_info("rei_endscreen")
+local TEX_MOMO_CAKE = get_texture_info("momo_endscreen")
+
+-----------------
+-- TRANSITIONS --
+-----------------
+local TEX_DEFOKO_TRANSITION = get_texture_info("defoko_transition")
+local TEX_REI_TRANSITION = get_texture_info("rei_transition")
+local TEX_MOMO_TRANSITION = get_texture_info("momo_transition")
+
 -------------------
 -- CS MENU MUSIC --
 -------------------
@@ -748,6 +762,7 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_DEFOKO, TEX_DEFOKO_GRAFITTI)
     charSelect.character_set_nickname(CT_DEFOKO, "Defoko")
     charSelect.character_add_caps(E_MODEL_DEFOKO, CAPTABLE_DEFOKO)
+    charSelect.character_add_texture_replacement(CT_DEFOKO, "texture_transition_mario", TEX_DEFOKO_TRANSITION)
 
     --------------
 	--- defoko ---
@@ -782,6 +797,7 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_DEFOKO, TEX_DEFOKO_GRAFITTI)
     charSelect.character_set_nickname(CT_DEFOKO, "Defoko")
     charSelect.character_add_caps(E_MODEL_DEFOKO_LONGSLEEVES, CAPTABLE_DEFOKO)
+    charSelect.character_add_texture_replacement(CT_DEFOKO, "texture_transition_mario", TEX_DEFOKO_TRANSITION)
 
     --------------
 	--- defoko ---
@@ -816,6 +832,7 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_DEFOKO, TEX_DEFOKO_GRAFITTI)
     charSelect.character_set_nickname(CT_DEFOKO, "Defoko")
     charSelect.character_add_caps(E_MODEL_DEFOKO_SPOKENFOR, CAPTABLE_DEFOKO_SPOKENFOR)
+    charSelect.character_add_texture_replacement(CT_DEFOKO, "texture_transition_mario", TEX_DEFOKO_TRANSITION)
 
 	-----------
 	--- rei ---
@@ -849,6 +866,7 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_REI, TEX_REI_GRAFITTI)
     charSelect.character_set_nickname(CT_REI, "Rei")
     charSelect.character_add_caps(E_MODEL_REI, CAPTABLE_REI)
+    charSelect.character_add_texture_replacement(CT_REI, "texture_transition_mario", TEX_REI_TRANSITION)
 
     -----------
 	--- rei ---
@@ -883,6 +901,7 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_REI, TEX_REI_GRAFITTI)
     charSelect.character_set_nickname(CT_REI, "Rei")
     charSelect.character_add_caps(E_MODEL_REI_QUEENOFVENUS, CAPTABLE_REI_QUEENOFVENUS)
+    charSelect.character_add_texture_replacement(CT_REI, "texture_transition_mario", TEX_REI_TRANSITION)
 
     -----------
 	--- rei ---
@@ -916,6 +935,7 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_REI, TEX_REI_GRAFITTI)
     charSelect.character_set_nickname(CT_REI, "Rei")
     charSelect.character_add_caps(E_MODEL_REI_THEHOLE, CAPTABLE_REI_THEHOLE)
+    charSelect.character_add_texture_replacement(CT_REI, "texture_transition_mario", TEX_REI_TRANSITION)
 
     ------------
 	--- momo ---
@@ -949,6 +969,7 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_MOMO, TEX_MOMO_GRAFITTI)
     charSelect.character_set_nickname(CT_MOMO, "Momo")
     charSelect.character_add_caps(E_MODEL_MOMO, CAPTABLE_MOMO)
+    charSelect.character_add_texture_replacement(CT_MOMO, "texture_transition_mario", TEX_MOMO_TRANSITION)
 
     ------------
 	--- momo ---
@@ -979,11 +1000,12 @@ local function on_character_select_load()
     charSelect.character_add_graffiti(CT_MOMO, TEX_MOMO_GRAFITTI)
     charSelect.character_set_nickname(CT_MOMO, "Momo")
     charSelect.character_add_caps(E_MODEL_MOMO_SPOKENFOR, CAPTABLE_DEFOKO_SPOKENFOR)
+    charSelect.character_add_texture_replacement(CT_MOMO, "texture_transition_mario", TEX_MOMO_TRANSITION)
 
     -------------
     -- credits --
     -------------
-    charSelect.credit_add(TEXT_MOD_NAME, "denpakei32", "Modeling/Animation/Grafitti")
+    charSelect.credit_add(TEXT_MOD_NAME, "denpakei32", "Model./Anim./Grafitti")
 
 	charSelect.credit_add(TEXT_MOD_NAME, "chalz276", "Voice samples/Palettes")
     charSelect.credit_add(TEXT_MOD_NAME, "TeionLeeIRL", "Voice samples")
@@ -992,9 +1014,11 @@ local function on_character_select_load()
 
     charSelect.credit_add(TEXT_MOD_NAME, "Wibblus", "Physbone engine")
 
-	charSelect.credit_add(TEXT_MOD_NAME, "AmeyaP", "Defoko voicebank")
-	charSelect.credit_add(TEXT_MOD_NAME, "momomomo-P", "Momo Momone voicebank")
-	charSelect.credit_add(TEXT_MOD_NAME, "missile_39", "Adachi Rei voicebank")
+    charSelect.credit_add(TEXT_MOD_NAME, "funkymonkeyjay", "End screen code")
+
+	charSelect.credit_add(TEXT_MOD_NAME, "AmeyaP", "Defoko VB")
+	charSelect.credit_add(TEXT_MOD_NAME, "momomomo-P", "Momo Momone VB")
+	charSelect.credit_add(TEXT_MOD_NAME, "missile_39", "Adachi Rei VB")
 end
 hook_event(HOOK_ON_MODS_LOADED, on_character_select_load)
 
@@ -1016,3 +1040,59 @@ local function before_update(m)
     end
 end
 hook_event(HOOK_BEFORE_MARIO_UPDATE, before_update)
+
+---------------------
+-- END SCREEN CODE --
+---------------------
+
+local function renderCakeEnding()
+    local get_current_number = charSelect.character_get_current_number()
+    if CT_DEFOKO == get_current_number or CT_MOMO == get_current_number or CT_REI == get_current_number then
+        local x = djui_hud_get_screen_width() / 2 - TEX_DEFOKO_CAKE.width / 2
+        local y = djui_hud_get_screen_height() / 2 - TEX_DEFOKO_CAKE.height / 2 -- all end screens are the same size
+
+        if gNetworkPlayers[0].currLevelNum ~= LEVEL_ENDING then
+            return
+        else
+            if CT_DEFOKO == get_current_number then
+                djui_hud_set_color(255, 255, 255, 255)
+                djui_hud_render_texture(TEX_DEFOKO_CAKE, x, y, 1, 1)
+            elseif CT_MOMO == get_current_number then
+                djui_hud_set_color(255, 255, 255, 255)
+                djui_hud_render_texture(TEX_MOMO_CAKE, x, y, 1, 1)
+            elseif CT_REI == get_current_number then
+                djui_hud_set_color(255, 255, 255, 255)
+                djui_hud_render_texture(TEX_REI_CAKE, x, y, 1, 1)
+            end
+        end
+    end
+end
+
+hook_event(HOOK_ON_HUD_RENDER_BEHIND, function()
+    djui_hud_set_resolution(RESOLUTION_N64)
+    renderCakeEnding()
+end)
+
+--[[
+local TEX_CAKE = get_texture_info("kirby-cake-ending")
+
+local function renderCakeEnding()
+    local currChar = charSelect.character_get_current_number()
+    if currChar == kirbyCharID or currChar == dededeCharID then
+        local x = djui_hud_get_screen_width() / 2 - TEX_CAKE.width / 2
+        local y = djui_hud_get_screen_height() / 2 - TEX_CAKE.height / 2
+
+        if gNetworkPlayers[0].currLevelNum ~= LEVEL_ENDING then
+            return
+        else
+            djui_hud_set_color(255, 255, 255, 255)
+            djui_hud_render_texture(TEX_CAKE, x, y, 1, 1)
+        end
+    end
+end
+
+hook_event(HOOK_ON_HUD_RENDER_BEHIND, function()
+    djui_hud_set_resolution(RESOLUTION_N64)
+    renderCakeEnding()
+end)
+]]

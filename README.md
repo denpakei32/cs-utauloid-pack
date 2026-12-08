@@ -14,6 +14,7 @@
 - **TeionLeeIRL**: Voice samples
 - **Cooliokid 956**: Facial code
 - **Wibblus**: Physbone engine
+- **funkymonkeyjay**: End screen texture code
 ### Honorable Mentions:
 - **AmeyaP**: Defoko voicebank
 - **momomomo-P**: Momo Momone voicebank
