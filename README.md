@@ -4,7 +4,7 @@
 
 ## <p align=center>Download it in the [releases page!](https://github.com/denpakei32/cs-utauloid-pack/releases)</p>
 
-<p align=center> <img src="https://github.com/denpakei32/cs-utauloid-pack/blob/main/utaupack_render_github.webp" width="670"> </p>
+<p align=center> <img src="https://github.com/denpakei32/cs-utauloid-pack/blob/main/utaupack_render_github.webp" width="900"> </p>
 
 ## <p align=center>Character Select is required. Download it here: https://github.com/Squishy6094/character-select-coop</p>
 
@@ -18,3 +18,5 @@
 - **AmeyaP**: Defoko voicebank
 - **momomomo-P**: Momo Momone voicebank
 - **missile_39**: Adachi Rei voicebank
+---
+#### <p align=center>My commissions are open! If you're interested, check out the form! https://forms.gle/vnR2ZyDqRVy2a3bg7</p>
