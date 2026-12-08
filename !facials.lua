@@ -24,10 +24,11 @@ MOUTH_WIDEA   = 6
 MOUTH_SMILE   = 7
 MOUTH_SAD     = 8
 
--------------------------
--- general expressions --
--------------------------
+------------------------
+-- preset expressions --
+------------------------
 -- this avoids repeating values many times
+-- still long, but whatever lol
 local EXPRESSION_LONGJUMP = {
     eyes = EYE_NORMAL,
     mouth = {
@@ -109,9 +110,10 @@ local EXPRESSION_FALL = {
         stopAt = 1;
     }
 }
------------------
--- expressions --
------------------
+
+---------------------
+-- set expressions --
+---------------------
 local UTAU_EXPRESSION_TABLE = {
     default = {
         eyes = EYE_NORMAL,
@@ -131,7 +133,6 @@ local UTAU_EXPRESSION_TABLE = {
             stopAt = 52;
         }
     },
-
 
     [CHAR_ANIM_FAST_LONGJUMP] = EXPRESSION_LONGJUMP,
     [CHAR_ANIM_SLOW_LONGJUMP] = EXPRESSION_LONGJUMP,
@@ -444,12 +445,10 @@ local UTAU_EXPRESSION_TABLE = {
     [CHAR_ANIM_BACKWARDS_WATER_KB] = EXPRESSION_KB,
     [CHAR_ANIM_WATER_FORWARD_KB] = EXPRESSION_KB,
 
-    -- [CHAR_ANIM_GENERAL_FALL] = EXPRESSION_FALL,
     [CHAR_ANIM_FALL_FROM_SLIDE] = EXPRESSION_FALL,
     [CHAR_ANIM_FALL_FROM_SLIDE_KICK] = EXPRESSION_FALL,
     [CHAR_ANIM_FALL_FROM_SLIDING_WITH_LIGHT_OBJ] = EXPRESSION_FALL,
     [CHAR_ANIM_FALL_FROM_WATER] = EXPRESSION_FALL,
-    -- [CHAR_ANIM_DOUBLE_JUMP_FALL] = EXPRESSION_FALL,
 
     [CHAR_ANIM_SHIVERING] = {
         eyes = EYE_NORMAL,
@@ -615,6 +614,7 @@ function utau_eye_switch(node, matStackIndex)
     local asSwitchNode = cast_graph_node(node)
     local o = geo_get_current_object()
     local s = get_state(o)
+    local m = geo_get_mario_state()
 
     local anim =
         UTAU_EXPRESSION_TABLE[o.header.gfx.animInfo.animID]
@@ -628,14 +628,20 @@ function utau_eye_switch(node, matStackIndex)
     elseif s.eyeTimer > 0 and (eyes == EYE_NORMAL or eyes == EYE_HALF) then
         eyes = EYE_CLOSED
     end
-
-    asSwitchNode.selectedCase = eyes
+    
+    -- if burning action (doesn't use unique anim.)
+    if m.action == ACT_BURNING_GROUND then
+        asSwitchNode.selectedCase = EYE_BURN
+    else
+        asSwitchNode.selectedCase = eyes
+    end
 end
 
 function utau_mouth_switch(node, matStackIndex)
     local asSwitchNode = cast_graph_node(node)
     local o = geo_get_current_object()
     local s = get_state(o)
+    local m = geo_get_mario_state()
     local anim =
         UTAU_EXPRESSION_TABLE[o.header.gfx.animInfo.animID]
         or UTAU_EXPRESSION_TABLE.default
@@ -646,10 +652,15 @@ function utau_mouth_switch(node, matStackIndex)
 
     s.mouthTimer = s.mouthTimer + 1
 
-    asSwitchNode.selectedCase =
-        s.mouthTimer > anim.mouth.stopAt
-        and anim.mouth.last
-        or anim.mouth[(s.mouthTimer // anim.mouth.freq) % #anim.mouth + 1]
+    -- if burning action (doesn't use unique anim.)
+    if m.action == ACT_BURNING_GROUND then
+        asSwitchNode.selectedCase = MOUTH_WIDE
+    else
+        asSwitchNode.selectedCase =
+            s.mouthTimer > anim.mouth.stopAt
+            and anim.mouth.last
+            or anim.mouth[(s.mouthTimer // anim.mouth.freq) % #anim.mouth + 1]
+    end
 
     s.prevAnim = anim
 end

@@ -1,5 +1,5 @@
 -- name: [CS] \\#FF99FF\\UTAU\\#F2A5FF\\lo\\#E6B2FF\\id \\#D9BFFF\\Pa\\#CCCCFF\\ck
--- description: Three beloved \\#E6B2FF\\UTAU\\#FFFFFF\\ girls have arrived in the Mushroom Kingdom! will they be able to save the princess? That's up to \\#E6B2FF\\you!\\#FFFFFF\\\n\nThis Character Select mod contains:\n\\#E6B2FF\\Defoko \\#FFFFFF\\(a.k.a. Utane Uta)\n\\#FB757B\\Momone Momo\n\\#FFFFFF\\and \\#FF631C\\Adachi Rei!\n\n\\#A0A0A0\\Made by: denpakei32,\nChalz276, TeionLeeIRL,\nCooliokid 956 and Wibblus.\n\n\\#FB757B\\This Pack requires Character Select\nto use as a Library!
+-- description: Three beloved \\#E6B2FF\\UTAU\\#FFFFFF\\ girls have arrived in the Mushroom Kingdom! Will they be able to save the princess? That's up to \\#E6B2FF\\you!\\#FFFFFF\\\n\nThis Character Select mod contains:\n\\#E6B2FF\\Defoko \\#FFFFFF\\(a.k.a. Utane Uta)\n\\#FB757B\\Momone Momo\n\\#FFFFFF\\and \\#FF631C\\Adachi Rei!\n\n\\#A0A0A0\\Made by: denpakei32,\nChalz276, TeionLeeIRL,\nCooliokid 956 and Wibblus.\n\n\\#FB757B\\This Pack requires Character Select\nto use as a Library!
 
 local TEXT_MOD_NAME = get_active_mod().name
 
